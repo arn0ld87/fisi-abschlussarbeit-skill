@@ -45,3 +45,9 @@ python3 gui/tests/test_gui.py
 - Die Oberfläche bietet neun der zwölf Modi an. `/fisi-antrag`, `/fisi-style` und `/fisi-check` gibt es bisher nur als Slash-Command.
 - Zwei Unterlagen aus `abschlussarbeit/research/` liegen nicht in diesem Repo: der Browser-Ausdruck des Merkblatts MB 04-111 und der Wortlaut der Prüfer-Checkliste für Projektanträge (dort steht nur ein Hinweis). Beides sind Unterlagen der IHK zu Leipzig. Die Fundstellen stehen in `abschlussarbeit/research/quellen.md`.
 - Das Laufarchiv der Modellläufe (`tests/runs/`) ist nicht enthalten.
+
+## Lizenz
+
+MIT, siehe `LICENSE`. Du darfst alles damit machen, solange der Urheberhinweis erhalten bleibt.
+
+Ausnahme: Die Schrift Carlito in `abschlussarbeit/assets/fonts/` steht unter der SIL Open Font License, siehe `OFL-Carlito.txt` im selben Ordner.
