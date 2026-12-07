@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FISI · Abschlussarbeit</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="mark"></span>FISI · Abschlussarbeit</div>
+    <div class="status" id="claude-status">…</div>
+  </header>
+
+  <div class="layout">
+    <nav class="side">
+      <p class="kicker">Projektordner</p>
+      <form id="project-form" class="project">
+        <input id="project-path" type="text" spellcheck="false" aria-label="Projektordner">
+        <button type="submit" class="ghost">Wechseln</button>
+      </form>
+      <p class="kicker">Modi</p>
+      <ul id="mode-list" class="modes"></ul>
+      <p class="hint">Simulation zur Vorbereitung – keine offizielle IHK-Bewertung und keine verlässliche Notenprognose.</p>
+    </nav>
+
+    <main>
+      <section class="head">
+        <p class="kicker" id="mode-kicker"></p>
+        <h1 id="mode-title"></h1>
+        <p id="mode-purpose" class="lead"></p>
+      </section>
+
+      <section class="card">
+        <label for="file">Datei <span class="muted" id="file-hint"></span></label>
+        <div class="row">
+          <input id="file" list="file-options" type="text" spellcheck="false" placeholder="relativ zum Projektordner, leer lassen ohne Datei">
+          <button id="reload-files" class="ghost" type="button" title="Dateiliste neu laden">↻</button>
+        </div>
+        <datalist id="file-options"></datalist>
+
+        <label for="request">Anliegen</label>
+        <textarea id="request" rows="4" placeholder="Was soll passieren? z. B. „Prüf Kapitel 3 auf Messwerte ohne Nachweis“"></textarea>
+
+        <div class="row options">
+          <fieldset>
+            <legend>Claude darf</legend>
+            <label class="inline"><input type="radio" name="perm" value="read" checked> nur lesen und Skill-Skripte ausführen</label>
+            <label class="inline"><input type="radio" name="perm" value="edit"> zusätzlich Dateien im Projektordner ändern</label>
+          </fieldset>
+          <label class="inline model">Modell <input id="model" type="text" placeholder="Standard" spellcheck="false"></label>
+        </div>
+
+        <div class="row actions">
+          <button id="run" type="button">Mit Claude starten</button>
+          <button id="show-prompt" type="button" class="ghost">Prompt anzeigen</button>
+          <button id="copy-prompt" type="button" class="ghost">Prompt kopieren</button>
+        </div>
+        <pre id="prompt-preview" class="prompt" hidden></pre>
+      </section>
+
+      <section class="card" id="local-card">
+        <p class="kicker">Lokale Prüfung ohne KI</p>
+        <div id="local-actions"></div>
+      </section>
+
+      <section class="card output">
+        <div class="row between">
+          <p class="kicker">Ausgabe</p>
+          <div class="row">
+            <span id="job-state" class="muted"></span>
+            <button id="cancel" type="button" class="ghost" hidden>Abbrechen</button>
+            <button id="clear" type="button" class="ghost">Leeren</button>
+          </div>
+        </div>
+        <div id="log" class="log" aria-live="polite"></div>
+        <form id="followup" class="followup" hidden>
+          <textarea id="followup-text" rows="3" placeholder="Antwort an Claude (Strg+Enter sendet)"></textarea>
+          <button type="submit">Antworten</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <template id="tpl-check_doc">
+    <form class="local" data-action="check_doc">
+      <h3>Doku prüfen <code>check_doc.py</code></h3>
+      <div class="row">
+        <label class="inline">Min. Seiten <input name="min_pages" type="number" min="1"></label>
+        <label class="inline">Max. Seiten <input name="max_pages" type="number" min="1"></label>
+        <label class="inline"><input name="strict" type="checkbox"> --strict</label>
+        <button type="submit" class="ghost">Prüfen</button>
+      </div>
+    </form>
+  </template>
+  <template id="tpl-check_antrag">
+    <form class="local" data-action="check_antrag">
+      <h3>Antrag prüfen <code>check_antrag.py</code></h3>
+      <div class="row">
+        <label class="inline">Stundenrahmen <input name="max_stunden" type="number" min="1" placeholder="40"></label>
+        <label class="inline"><input name="strict" type="checkbox"> --strict</label>
+        <button type="submit" class="ghost">Prüfen</button>
+      </div>
+    </form>
+  </template>
+  <template id="tpl-export">
+    <form class="local" data-action="export">
+      <h3>Exportieren <code>export.sh</code></h3>
+      <div class="row">
+        <label class="inline">Format
+          <select name="format"><option>docx</option><option>pdf</option><option>html</option></select>
+        </label>
+        <label class="inline"><input name="force" type="checkbox"> vorhandene Ausgabe ersetzen</label>
+        <button type="submit" class="ghost">Exportieren</button>
+      </div>
+    </form>
+  </template>
+  <template id="tpl-wirtschaftlichkeit">
+    <form class="local" data-action="wirtschaftlichkeit">
+      <h3>Nachrechnen <code>wirtschaftlichkeit.py</code></h3>
+      <div class="row">
+        <label class="inline">Rechnung
+          <select name="sub">
+            <option value="amort">Amortisation</option>
+            <option value="nwa">Nutzwertanalyse (CSV = gewählte Datei)</option>
+            <option value="kosten">Projektkosten</option>
+            <option value="tco">TCO</option>
+            <option value="strom">Stromkosten</option>
+          </select>
+        </label>
+      </div>
+      <div class="row sub" data-sub="amort">
+        <label class="inline">Investition <input name="investition" placeholder="3710"></label>
+        <label class="inline">Einsparung/Periode <input name="einsparung" placeholder="385"></label>
+        <label class="inline">laufend <input name="laufend" placeholder="14,02"></label>
+        <label class="inline">Periode <input name="periode" placeholder="Monat"></label>
+      </div>
+      <div class="row sub" data-sub="nwa" hidden>
+        <label class="inline">Skala <input name="skala" placeholder="1-10"></label>
+        <span class="muted">CSV: Kriterium;Gewicht;Alternative1;…</span>
+      </div>
+      <div class="sub" data-sub="kosten" hidden>
+        <textarea name="posten" rows="3" placeholder="Prüfling:40h*15&#10;Fachgespräche:4h*55&#10;Hardware:1890"></textarea>
+      </div>
+      <div class="sub" data-sub="tco" hidden>
+        <label class="inline">Jahre <input name="jahre" placeholder="5"></label>
+        <textarea name="alternativen" rows="3" placeholder="A:einmalig=5000,jaehrlich=1200&#10;B:einmalig=0,jaehrlich=2400"></textarea>
+      </div>
+      <div class="row sub" data-sub="strom" hidden>
+        <label class="inline">Watt <input name="watt" placeholder="180"></label>
+        <label class="inline">Stunden/Jahr <input name="stunden" placeholder="8760"></label>
+        <label class="inline">€/kWh <input name="preis" placeholder="0,32"></label>
+      </div>
+      <div class="row"><button type="submit" class="ghost">Rechnen</button></div>
+    </form>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
