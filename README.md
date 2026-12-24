@@ -1,5 +1,17 @@
 # fisi-abschlussarbeit-skill
 
+> [!IMPORTANT]
+> **Umgezogen:** Skill und Oberfläche werden jetzt im Repository [FiSi_GUI](https://github.com/arn0ld87/FiSi_GUI) gepflegt. Dort liegen die aktuellen Versionen: der Skill in [`facharbeit/abschlussarbeit`](https://github.com/arn0ld87/FiSi_GUI/tree/main/facharbeit/abschlussarbeit), die Oberfläche in [`facharbeit/gui`](https://github.com/arn0ld87/FiSi_GUI/tree/main/facharbeit/gui). Dieses Repository bleibt auf dem Stand 1.5.3 und bekommt keine Updates mehr. Fehler und Wünsche bitte [dort melden](https://github.com/arn0ld87/FiSi_GUI/issues).
+>
+> Neu installieren und starten:
+>
+> ```bash
+> git clone https://github.com/arn0ld87/FiSi_GUI.git
+> cd FiSi_GUI
+> ln -sfn "$PWD/facharbeit/abschlussarbeit" ~/.claude/skills/abschlussarbeit
+> python3 facharbeit/gui/fisi-gui.py --project ~/Projekte/mein-ihk-projekt
+> ```
+
 Claude-Skill `abschlussarbeit` und eine lokale Web-Oberfläche dafür. Beides begleitet Fachinformatiker/-innen Systemintegration bei Projektantrag, Projektdokumentation, Präsentation und Fachgespräch. Die geprüften Vorgaben stammen von der IHK zu Leipzig; für andere Kammern gelten nur die Verordnung und die allgemeinen Grundsätze.
 
 Der Skill erfindet keine Projekte, Messwerte oder Belege. Fehlendes markiert er als Platzhalter. Alle Bewertungen sind Simulationen zur Vorbereitung und keine Aussage der IHK.
